@@ -1,0 +1,187 @@
+==================
+View nodes, attributes, and control flow
+==================
+
+component ViewTest
+  view
+    column testId="root" -exact-press-scale=0.96 apple.cornerCurve="continuous" --gap=8 data-row-1="a"
+      button autofocus press=go
+        text "Go"
+      button autofocus=true
+          width=100
+          height=40
+        text "Deep attrs"
+      input placeholder="Name"
+        ::placeholder
+          color="#999"
+        :focus-visible
+          outline="2px solid blue"
+        @media (max-width: 600px)
+          width="100%"
+      if a
+        text "A"
+      else if b
+        text "B"
+      else
+        text "C"
+      for item, idx in items key=item.id
+        Row(label=item.name, index=idx)
+          children
+      match selected
+        case some(v)
+          text v
+        case none
+          text "none"
+
+---
+
+(source_file
+  (component_declaration
+    name: (identifier)
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (attribute
+            name: (identifier)
+            value: (string
+              (string_content)))
+          (attribute
+            name: (vendor_attribute_name)
+            value: (number))
+          (attribute
+            name: (platform_attribute_name
+              name: (identifier))
+            value: (string
+              (string_content)))
+          (attribute
+            name: (vendor_attribute_name)
+            value: (number))
+          (attribute
+            name: (data_attribute_name)
+            value: (string
+              (string_content)))
+          (element_body
+            (element
+              tag: (identifier)
+              (boolean_attribute)
+              (attribute
+                name: (identifier)
+                value: (identifier))
+              (element_body
+                (element
+                  tag: (identifier)
+                  (string
+                    (string_content)))))
+            (element
+              tag: (identifier)
+              (attribute
+                name: (identifier)
+                value: (boolean))
+              (element_attributes_block
+                (continued_attributes_line
+                  (attribute
+                    name: (identifier)
+                    value: (number)))
+                (continued_attributes_line
+                  (attribute
+                    name: (identifier)
+                    value: (number))))
+              (element_body
+                (element
+                  tag: (identifier)
+                  (string
+                    (string_content)))))
+            (element
+              tag: (identifier)
+              (attribute
+                name: (identifier)
+                value: (string
+                  (string_content)))
+              (element_body
+                (part_block
+                  name: (part_name
+                    (identifier))
+                  (continued_attributes_line
+                    (attribute
+                      name: (identifier)
+                      value: (string
+                        (string_content)))))
+                (state_block
+                  name: (state_name
+                    (identifier))
+                  (continued_attributes_line
+                    (attribute
+                      name: (identifier)
+                      value: (string
+                        (string_content)))))
+                (media_block
+                  query: (media_query
+                    (media_clause
+                      (media_length
+                        (number))))
+                  (style_line
+                    (attribute
+                      name: (identifier)
+                      value: (string
+                        (string_content)))))))
+            (view_if
+              condition: (identifier)
+              consequence: (view_block
+                (element
+                  tag: (identifier)
+                  (string
+                    (string_content))))
+              alternative: (view_else_if
+                (view_if
+                  condition: (identifier)
+                  consequence: (view_block
+                    (element
+                      tag: (identifier)
+                      (string
+                        (string_content))))
+                  alternative: (view_else
+                    body: (view_block
+                      (element
+                        tag: (identifier)
+                        (string
+                          (string_content))))))))
+            (view_for
+              item: (identifier)
+              index: (identifier)
+              list: (identifier)
+              key: (member_expression
+                object: (identifier)
+                property: (property_identifier
+                  (identifier)))
+              body: (view_block
+                (component_instance
+                  name: (type_identifier)
+                  arguments: (named_argument_list
+                    (named_argument
+                      name: (identifier)
+                      value: (member_expression
+                        object: (identifier)
+                        property: (property_identifier
+                          (identifier))))
+                    (named_argument
+                      name: (identifier)
+                      value: (identifier)))
+                  children: (view_block
+                    (children_node)))))
+            (view_match
+              subject: (identifier)
+              (view_match_case
+                pattern: (match_pattern
+                  binding: (identifier))
+                body: (view_block
+                  (element
+                    tag: (identifier)
+                    (identifier))))
+              (view_match_case
+                pattern: (match_pattern)
+                body: (view_block
+                  (element
+                    tag: (identifier)
+                    (string
+                      (string_content))))))))))))

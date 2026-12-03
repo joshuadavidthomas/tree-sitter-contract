@@ -1,0 +1,197 @@
+==================
+Tests, steps, and properties
+==================
+
+size 1280x720
+prefer prefers-color-scheme dark
+never refuses "tap"
+
+always "count stays non-negative"
+  expect state count >= 0
+
+after "bump" "increments by one"
+  expect state count == old + 1
+  only writes count
+
+test "end-to-end flow" on web, macos
+  prefer extension device.powerState={"lowPowerMode": true}
+  prefer midi.state granted midi.inputs "Keys"
+  answer stream "/events" with 200
+    event {"ok": true} name "tick" id "1" after 10 ms
+    end
+  tap "btn" drag to "dropzone" at 10 20 over 200
+  tap midi "Keys" 90 3c 7f
+  type "search" "hello" append
+  clock until state rows.0.count == 2 within 500
+  expect layout "box" width == 100 within 1
+  expect sample "board" at 40 40 == "#ececef" within 0
+  expect state count in 1 2 3
+  perf
+    expect perf query main <= 2
+
+---
+
+(source_file
+  (size_step
+    (viewport))
+  (prefer_step
+    (identifier)
+    (identifier))
+  (property_declaration
+    name: (string
+      (string_content)))
+  (property_declaration
+    name: (string
+      (string_content))
+    (property_line
+      (property_expect
+        target: (identifier)
+        (signed_number
+          (number)))))
+  (property_declaration
+    action: (string
+      (string_content))
+    name: (string
+      (string_content))
+    (property_line
+      (property_expect
+        target: (identifier)
+        (signed_number
+          (number))))
+    (property_line
+      (property_frame
+        (identifier))))
+  (test_declaration
+    name: (string
+      (string_content))
+    host: (identifier)
+    host: (identifier)
+    (prefer_step
+      (extension_key)
+      (json_value
+        (json_object
+          (string
+            (string_content))
+          (json_value
+            (boolean)))))
+    (prefer_step
+      (prefer_midi_item)
+      (prefer_midi_item
+        (string
+          (string_content))))
+    (answer_stream_step
+      (string
+        (string_content))
+      (signed_number
+        (number))
+      (stream_row
+        (json_value
+          (json_object
+            (string
+              (string_content))
+            (json_value
+              (boolean))))
+        (string
+          (string_content))
+        (string
+          (string_content))
+        (signed_number
+          (number)))
+      (stream_row))
+    (tap_step
+      (string
+        (string_content))
+      (drag_spec
+        (string
+          (string_content))
+        (signed_number
+          (number))
+        (signed_number
+          (number))
+        (drag_option
+          (signed_number
+            (number)))))
+    (tap_step
+      (string
+        (string_content))
+      (midi_byte)
+      (midi_byte)
+      (midi_byte))
+    (type_step
+      (string
+        (string_content))
+      (string
+        (string_content)))
+    (clock_step
+      (state_path
+        (identifier)
+        (index)
+        (identifier))
+      (until_value
+        (until_scalar
+          (signed_number
+            (number))))
+      (signed_number
+        (number)))
+    (expect_step
+      (expect_layout
+        (string
+          (string_content))
+        (layout_dim)
+        (signed_number
+          (number))
+        (signed_number
+          (number))))
+    (expect_step
+      (expect_sample
+        (string
+          (string_content))
+        (signed_number
+          (number))
+        (signed_number
+          (number))
+        (string
+          (string_content))
+        (signed_number
+          (number))))
+    (expect_step
+      (state_path
+        (identifier))
+      (state_comparison
+        (state_literal
+          (signed_number
+            (number)))
+        (state_literal
+          (signed_number
+            (number)))
+        (state_literal
+          (signed_number
+            (number)))))
+    (perf_block
+      (expect_step
+        (identifier)
+        (number)))))
+
+==================
+Comments and EOF without trailing newline
+==================
+
+// Header comment
+component App
+  // Indented comment
+  view
+    text "done" // Trailing comment
+---
+
+(source_file
+  (comment)
+  (component_declaration
+    name: (identifier)
+    (comment)
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (string
+            (string_content))
+          (comment))))))

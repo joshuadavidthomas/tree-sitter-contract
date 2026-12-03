@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "contract",
+      "camelcase": "Contract",
+      "title": "Exact Contract",
+      "scope": "source.exact-contract",
+      "file-types": [
+        "contract"
+      ],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "injection-regex": "^(exact-)?contract$",
+      "class-name": "TreeSitterContract"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Exact Contract",
+    "authors": [
+      {
+        "name": "Josh Thomas",
+        "email": "josh@joshthomas.dev"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/joshuadavidthomas/tree-sitter-contract"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

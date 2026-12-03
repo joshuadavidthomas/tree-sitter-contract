@@ -1,0 +1,55 @@
+// Highlight test
+// <- comment
+
+use Row from "./row.contract"
+// <- keyword.import
+//  ^ type
+//      ^ keyword.import
+//           ^ string
+
+fn dollars(cents: number): string = `$${floor(cents / 100)}`
+// <- keyword.function
+// ^ function
+//         ^ variable.parameter
+//                ^ type.builtin
+//                         ^ type.builtin
+//                                  ^ string
+//                                    ^ punctuation.special
+//                                      ^ function.call
+
+component Now
+// <- keyword
+//        ^ type
+  state count = 0 persist
+  // <- keyword
+  //    ^ variable
+  //            ^ number
+  //              ^ keyword
+  action setDark(s: string)
+  // <- keyword
+  //     ^ function
+    setScheme(s)
+    // <- function.builtin
+  task ticker mount
+  // <- keyword
+  //   ^ function
+  //          ^ keyword
+    every(frame, setDark)
+    // <- function.builtin
+    //    ^ constant.builtin
+  view
+  // <- keyword
+    column testId="main"
+    // <- tag.builtin
+    //     ^ attribute
+    //            ^ string
+      button press=setDark autofocus
+      // <- tag.builtin
+      //     ^ function.builtin
+      //                   ^ attribute
+        text "Go"
+        // <- tag.builtin
+        //   ^ string
+      Row(label="hi")
+      // <- type
+      //  ^ variable.parameter

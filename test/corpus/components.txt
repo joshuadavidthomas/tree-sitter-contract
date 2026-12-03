@@ -1,0 +1,187 @@
+==================
+Component sections and state declarations
+==================
+
+component App
+  props
+    title: string
+    onSave: action
+  inject
+    theme: string
+  provide
+    theme
+    accent = "#ff0000"
+  slot
+  members "./extra.contract"
+  params
+    gap: length = "8px" range="0..32" step=2
+  parts
+    root: surface layout
+  state count: number = 0 persist
+  state filter = "all" persist window
+  derive doubled = count * 2
+  view
+    text title
+
+---
+
+(source_file
+  (component_declaration
+    name: (identifier)
+    (props_section
+      (field_declaration
+        name: (identifier)
+        type: (primitive_type))
+      (field_declaration
+        name: (identifier)
+        type: (primitive_type)))
+    (inject_section
+      (field_declaration
+        name: (identifier)
+        type: (primitive_type)))
+    (provide_section
+      (provide_binding
+        name: (identifier))
+      (provide_binding
+        name: (identifier)
+        value: (string
+          (string_content))))
+    (slot_section)
+    (members_include
+      source: (string
+        (string_content)))
+    (params_section
+      (param_declaration
+        name: (identifier)
+        kind: (identifier)
+        default: (string
+          (string_content))
+        (param_attribute
+          value: (string
+            (string_content)))
+        (param_attribute
+          value: (number))))
+    (parts_section
+      (part_declaration
+        name: (identifier)
+        (identifier)
+        (identifier)))
+    (state_declaration
+      name: (identifier)
+      type: (primitive_type)
+      value: (number)
+      (persist_clause))
+    (state_declaration
+      name: (identifier)
+      value: (string
+        (string_content))
+      (persist_clause))
+    (derive_declaration
+      name: (identifier)
+      value: (binary_expression
+        left: (identifier)
+        right: (number)))
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (identifier))))))
+
+==================
+Resources, mutations, tasks, sequences, and tools
+==================
+
+component DataApp
+  resource items = loadItems(query) with token when ready as shape Item[] else empty() keep
+  resource details = fetchOne(id) for id in ids key=id as shape Detail transient
+  mutation save as shape Saved
+    queue
+    refreshes items, details
+    then onSaved
+  task ticker when running key=step
+    every(frame, tick)
+  sequence intro mount
+    play(tracks, bpm=120, ended=done)
+  tool deleteItem destroys idempotent "Delete an item" = remove
+    returns ok
+    fails when locked
+    available when ready
+  view
+    text "ok"
+
+---
+
+(source_file
+  (component_declaration
+    name: (identifier)
+    (resource_declaration
+      name: (identifier)
+      source: (identifier)
+      arguments: (argument_list
+        (identifier))
+      (resource_with_clause
+        (identifier))
+      (resource_when_clause
+        condition: (identifier))
+      type: (list_type
+        element: (type_identifier))
+      (resource_else_clause
+        source: (identifier)
+        arguments: (argument_list)))
+    (resource_declaration
+      name: (identifier)
+      source: (identifier)
+      arguments: (argument_list
+        (identifier))
+      (resource_each_clause
+        item: (identifier)
+        list: (identifier)
+        key: (identifier))
+      type: (type_identifier))
+    (mutation_declaration
+      name: (identifier)
+      type: (type_identifier)
+      (mutation_clause)
+      (mutation_clause
+        (identifier)
+        (identifier))
+      (mutation_clause
+        action: (identifier)))
+    (task_declaration
+      name: (identifier)
+      gate: (gate_clause
+        condition: (identifier)
+        key: (identifier))
+      (task_entry
+        arguments: (argument_list
+          (identifier)
+          (identifier))))
+    (sequence_declaration
+      name: (identifier)
+      gate: (gate_clause)
+      (sequence_play
+        arguments: (argument_list
+          (identifier)
+          (named_argument
+            name: (identifier)
+            value: (number))
+          (named_argument
+            name: (identifier)
+            value: (identifier)))))
+    (tool_declaration
+      name: (identifier)
+      description: (string
+        (string_content))
+      action: (identifier)
+      (tool_clause
+        value: (identifier))
+      (tool_clause
+        condition: (identifier))
+      (tool_clause
+        condition: (identifier)))
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (string
+            (string_content)))))))

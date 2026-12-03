@@ -1,0 +1,304 @@
+==================
+Use declarations
+==================
+
+use Row from "./row.contract"
+use Card, Badge as Tag from "./ui.contract"
+
+---
+
+(source_file
+  (use_declaration
+    (use_specifier
+      name: (identifier))
+    source: (string
+      (string_content)))
+  (use_declaration
+    (use_specifier
+      name: (identifier))
+    (use_specifier
+      name: (identifier)
+      alias: (identifier))
+    source: (string
+      (string_content))))
+
+==================
+Font, sound, timeline, and color-profile declarations
+==================
+
+font "Inter" = "./Inter.woff2"
+
+font "Serif"
+  400 = "./Serif-Regular.woff2"
+  400 700 italic = "./Serif-Italic.woff2"
+
+sound "./click.wav"
+
+timeline scrollProgress
+
+color-profile --brand src="./brand.icc"
+
+---
+
+(source_file
+  (font_declaration
+    name: (string
+      (string_content))
+    source: (string
+      (string_content)))
+  (font_declaration
+    name: (string
+      (string_content))
+    (font_face
+      weight: (number)
+      source: (string
+        (string_content)))
+    (font_face
+      weight: (number)
+      weight_max: (number)
+      source: (string
+        (string_content))))
+  (sound_declaration
+    source: (string
+      (string_content)))
+  (timeline_declaration
+    name: (identifier))
+  (color_profile_declaration
+    name: (dashed_identifier)
+    (attribute
+      name: (identifier)
+      value: (string
+        (string_content)))))
+
+==================
+Shape and enum declarations
+==================
+
+shape Station
+  id: string
+  tags: option<string>[]
+  status: enum<"open", "closed">
+  as: number
+
+enum Mode
+  "light"
+  "dark"
+
+---
+
+(source_file
+  (shape_declaration
+    name: (identifier)
+    (field_declaration
+      name: (identifier)
+      type: (primitive_type))
+    (field_declaration
+      name: (identifier)
+      type: (list_type
+        element: (option_type
+          type: (primitive_type))))
+    (field_declaration
+      name: (identifier)
+      type: (enum_type
+        (string
+          (string_content))
+        (string
+          (string_content))))
+    (field_declaration
+      type: (primitive_type)))
+  (enum_declaration
+    name: (identifier)
+    (string
+      (string_content))
+    (string
+      (string_content))))
+
+==================
+Style, decoration, atom, keyframes, and theme
+==================
+
+style Card
+  padding=16 background-color=#1f9d62
+  :hover
+    opacity=0.9
+  ::placeholder
+    color="#888"
+  @media (min-width: 768px) and (width <= 1200px)
+    padding=24
+
+decoration Highlight color="#ffcc00"
+
+decoration BoxShadow
+  box-shadow="0 2px 8px rgba(0,0,0,0.1)"
+
+atom Pill padding=8
+  :checked
+    background-color="#000"
+
+keyframes breathe
+  from, to opacity=0.4
+  50% opacity=1
+
+theme
+  accent = "#007aff"
+
+---
+
+(source_file
+  (style_declaration
+    name: (identifier)
+    (style_line
+      (attribute
+        name: (identifier)
+        value: (number))
+      (attribute
+        name: (identifier)
+        value: (hex_color)))
+    (state_block
+      name: (state_name
+        (identifier))
+      (continued_attributes_line
+        (attribute
+          name: (identifier)
+          value: (number))))
+    (part_block
+      name: (part_name
+        (identifier))
+      (continued_attributes_line
+        (attribute
+          name: (identifier)
+          value: (string
+            (string_content)))))
+    (media_block
+      query: (media_query
+        (media_clause
+          (media_length
+            (number)))
+        (media_clause
+          (media_length
+            (number))))
+      (style_line
+        (attribute
+          name: (identifier)
+          value: (number)))))
+  (decoration_declaration
+    name: (identifier)
+    (attribute
+      name: (identifier)
+      value: (string
+        (string_content))))
+  (decoration_declaration
+    name: (identifier)
+    (style_line
+      (attribute
+        name: (identifier)
+        value: (string
+          (string_content)))))
+  (atom_declaration
+    name: (identifier)
+    (attribute
+      name: (identifier)
+      value: (number))
+    (state_block
+      name: (state_name
+        (identifier))
+      (continued_attributes_line
+        (attribute
+          name: (identifier)
+          value: (string
+            (string_content))))))
+  (keyframes_declaration
+    name: (identifier)
+    (keyframe_rule
+      (keyframe_selector)
+      (keyframe_selector)
+      (attribute
+        name: (identifier)
+        value: (number)))
+    (keyframe_rule
+      (keyframe_selector
+        (number))
+      (attribute
+        name: (identifier)
+        value: (number))))
+  (theme_declaration
+    (theme_entry
+      name: (identifier)
+      value: (string
+        (string_content)))))
+
+==================
+Routes, function, and source declarations
+==================
+
+routes route
+  tab home "/"
+    detail "/item/:id" title="Item"
+  notfound
+
+fn twice(n: number): number = n * 2
+
+fn pick(on: bool, a: string, b: string): string =
+  on ? a : b
+
+source fetchItems(q: string) as shape string[]
+  get "/api/items"
+
+---
+
+(source_file
+  (routes_declaration
+    name: (identifier)
+    (route_entry
+      name: (identifier)
+      pattern: (string
+        (string_content))
+      (route_entry
+        name: (identifier)
+        pattern: (string
+          (string_content))
+        (attribute
+          name: (identifier)
+          value: (string
+            (string_content)))))
+    (route_entry
+      name: (identifier)))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (typed_parameter
+        name: (identifier)
+        type: (primitive_type)))
+    return_type: (primitive_type)
+    body: (binary_expression
+      left: (identifier)
+      right: (number)))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (typed_parameter
+        name: (identifier)
+        type: (primitive_type))
+      (typed_parameter
+        name: (identifier)
+        type: (primitive_type))
+      (typed_parameter
+        name: (identifier)
+        type: (primitive_type)))
+    return_type: (primitive_type)
+    body: (ternary_expression
+      condition: (identifier)
+      consequence: (identifier)
+      alternative: (identifier)))
+  (source_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (typed_parameter
+        name: (identifier)
+        type: (primitive_type)))
+    type: (list_type
+      element: (primitive_type))
+    (source_line
+      key: (identifier)
+      (string
+        (string_content)))))

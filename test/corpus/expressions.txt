@@ -1,0 +1,262 @@
+==================
+Expressions, templates, arrows, and inline match
+==================
+
+fn price(cents: number): string = `$${floor(cents / 100)}`
+
+component Exprs
+  derive a = 1 + 2 * 3 - -4
+  derive b = not x and y || z == 0
+  derive c = xs.filter(x => x.active).map((x, i) => `${i}: ${x.name}\n`)
+  derive d = match opt { case some(v) => v, case none => 0 }
+  derive e = match code { case "a" => 1, case "b" => 2, else => 3 }
+  derive f = (
+    a > 0
+      ? [1, 2, 3]
+      : []
+  )
+  view
+    text price(1250)
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (typed_parameter
+        name: (identifier)
+        type: (primitive_type)))
+    return_type: (primitive_type)
+    body: (template_string
+      (string_content)
+      (template_substitution
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (binary_expression
+              left: (identifier)
+              right: (number)))))))
+  (component_declaration
+    name: (identifier)
+    (derive_declaration
+      name: (identifier)
+      value: (binary_expression
+        left: (binary_expression
+          left: (number)
+          right: (binary_expression
+            left: (number)
+            right: (number)))
+        right: (unary_expression
+          operand: (number))))
+    (derive_declaration
+      name: (identifier)
+      value: (binary_expression
+        left: (binary_expression
+          left: (unary_expression
+            operand: (identifier))
+          right: (identifier))
+        right: (binary_expression
+          left: (identifier)
+          right: (number))))
+    (derive_declaration
+      name: (identifier)
+      value: (method_call_expression
+        object: (method_call_expression
+          object: (identifier)
+          method: (property_identifier
+            (identifier))
+          arguments: (argument_list
+            (arrow_function
+              parameters: (identifier)
+              body: (member_expression
+                object: (identifier)
+                property: (property_identifier
+                  (identifier))))))
+        method: (property_identifier
+          (identifier))
+        arguments: (argument_list
+          (arrow_function
+            parameters: (arrow_parameters
+              (identifier)
+              (identifier))
+            body: (template_string
+              (template_substitution
+                (identifier))
+              (string_content)
+              (template_substitution
+                (member_expression
+                  object: (identifier)
+                  property: (property_identifier
+                    (identifier))))
+              (escape_sequence))))))
+    (derive_declaration
+      name: (identifier)
+      value: (match_expression
+        subject: (identifier)
+        (match_arm
+          pattern: (match_pattern
+            binding: (identifier))
+          value: (identifier))
+        (match_arm
+          pattern: (match_pattern)
+          value: (number))))
+    (derive_declaration
+      name: (identifier)
+      value: (match_expression
+        subject: (identifier)
+        (match_arm
+          pattern: (match_pattern
+            (case_literal
+              (string
+                (string_content))))
+          value: (number))
+        (match_arm
+          pattern: (match_pattern
+            (case_literal
+              (string
+                (string_content))))
+          value: (number))
+        (match_arm
+          value: (number))))
+    (derive_declaration
+      name: (identifier)
+      value: (parenthesized_expression
+        (ternary_expression
+          condition: (binary_expression
+            left: (identifier)
+            right: (number))
+          consequence: (list_literal
+            (number)
+            (number)
+            (number))
+          alternative: (list_literal))))
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (call_expression
+            function: (identifier)
+            arguments: (argument_list
+              (number))))))))
+
+==================
+Action statements and contextual keywords
+==================
+
+component Actions
+  state let = 0
+  state send = 0
+  state refresh = 0
+  action run(x: number)
+    let next = x + 1
+    let = next
+    send = 1
+    refresh = 2
+    send save = apiSave(next, apple.timeout=5)
+    refresh items
+    setScheme("dark")
+    if next > 10
+      let = 10
+    else if next < 0
+      let = 0
+    else
+      let = next
+    match opt
+      case some(v)
+        let = v
+      case none
+  view
+    text "ok"
+
+---
+
+(source_file
+  (component_declaration
+    name: (identifier)
+    (state_declaration
+      name: (identifier)
+      value: (number))
+    (state_declaration
+      name: (identifier)
+      value: (number))
+    (state_declaration
+      name: (identifier)
+      value: (number))
+    (action_declaration
+      name: (identifier)
+      parameters: (action_parameter_list
+        (action_parameter
+          name: (identifier)
+          type: (primitive_type)))
+      body: (statement_block
+        (let_statement
+          name: (identifier)
+          value: (binary_expression
+            left: (identifier)
+            right: (number)))
+        (assignment_statement
+          target: (identifier)
+          value: (identifier))
+        (assignment_statement
+          target: (identifier)
+          value: (number))
+        (assignment_statement
+          target: (identifier)
+          value: (number))
+        (send_statement
+          target: (identifier)
+          source: (identifier)
+          arguments: (argument_list
+            (identifier)
+            (named_argument
+              name: (dotted_name
+                (identifier)
+                (identifier))
+              value: (number))))
+        (refresh_statement
+          target: (identifier))
+        (command_statement
+          name: (identifier)
+          arguments: (argument_list
+            (string
+              (string_content))))
+        (if_statement
+          condition: (binary_expression
+            left: (identifier)
+            right: (number))
+          consequence: (statement_block
+            (assignment_statement
+              target: (identifier)
+              value: (number)))
+          alternative: (else_if_statement
+            (if_statement
+              condition: (binary_expression
+                left: (identifier)
+                right: (number))
+              consequence: (statement_block
+                (assignment_statement
+                  target: (identifier)
+                  value: (number)))
+              alternative: (else_statement
+                body: (statement_block
+                  (assignment_statement
+                    target: (identifier)
+                    value: (identifier)))))))
+        (match_statement
+          subject: (identifier)
+          (match_case_statement
+            pattern: (match_pattern
+              binding: (identifier))
+            body: (statement_block
+              (assignment_statement
+                target: (identifier)
+                value: (identifier))))
+          (match_case_statement
+            pattern: (match_pattern)))))
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (string
+            (string_content)))))))
