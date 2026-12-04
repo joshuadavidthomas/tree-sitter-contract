@@ -75,3 +75,7 @@ Commit the regenerated `src/` files alongside any `grammar.js` changes (`nvim-tr
 - [Contract parser](https://github.com/expo/exact/tree/a261a8380ee14b7f8de813e7f90af4f35d8af228/contract/syntax/src/parser)
 - [Contract grammar docs](https://github.com/expo/exact/blob/a261a8380ee14b7f8de813e7f90af4f35d8af228/docs/contract-grammar.md)
 - [TextMate grammar](https://github.com/expo/exact/blob/a261a8380ee14b7f8de813e7f90af4f35d8af228/editors/vscode/syntaxes/exact-contract.tmLanguage.json)
+
+## License
+
+tree-sitter-contract is licensed under the MIT license. See the [`LICENSE`](LICENSE) file for more information.
