@@ -498,6 +498,10 @@
           "named": true
         },
         {
+          "type": "style_attributes_block",
+          "named": true
+        },
+        {
           "type": "style_line",
           "named": true
         }
@@ -1228,6 +1232,10 @@
       "types": [
         {
           "type": "attribute",
+          "named": true
+        },
+        {
+          "type": "style_attributes_block",
           "named": true
         },
         {
@@ -4569,24 +4577,8 @@
         "required": true,
         "types": [
           {
-            "type": "android",
-            "named": false
-          },
-          {
-            "type": "apple",
-            "named": false
-          },
-          {
-            "type": "linux",
-            "named": false
-          },
-          {
-            "type": "web",
-            "named": false
-          },
-          {
-            "type": "windows",
-            "named": false
+            "type": "identifier",
+            "named": true
           }
         ]
       }
@@ -6429,6 +6421,21 @@
     }
   },
   {
+    "type": "style_attributes_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "style_line",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "style_declaration",
     "named": true,
     "fields": {
@@ -6457,6 +6464,10 @@
         },
         {
           "type": "state_block",
+          "named": true
+        },
+        {
+          "type": "style_attributes_block",
           "named": true
         },
         {
@@ -8370,19 +8381,11 @@
     "named": false
   },
   {
-    "type": "android",
-    "named": false
-  },
-  {
     "type": "answer",
     "named": false
   },
   {
     "type": "append",
-    "named": false
-  },
-  {
-    "type": "apple",
     "named": false
   },
   {
@@ -8584,10 +8587,6 @@
   },
   {
     "type": "during",
-    "named": false
-  },
-  {
-    "type": "each",
     "named": false
   },
   {
@@ -8832,14 +8831,6 @@
   },
   {
     "type": "let",
-    "named": false
-  },
-  {
-    "type": "linux",
-    "named": false
-  },
-  {
-    "type": "list",
     "named": false
   },
   {
@@ -9351,6 +9342,10 @@
     "named": false
   },
   {
+    "type": "unit",
+    "named": false
+  },
+  {
     "type": "until",
     "named": false
   },
@@ -9383,10 +9378,6 @@
     "named": false
   },
   {
-    "type": "web",
-    "named": false
-  },
-  {
     "type": "wheel",
     "named": false
   },
@@ -9404,10 +9395,6 @@
   },
   {
     "type": "window",
-    "named": false
-  },
-  {
-    "type": "windows",
     "named": false
   },
   {

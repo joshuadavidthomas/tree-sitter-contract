@@ -51,6 +51,7 @@ component ViewTest
             value: (number))
           (attribute
             name: (platform_attribute_name
+              platform: (identifier)
               name: (identifier))
             value: (string
               (string_content)))

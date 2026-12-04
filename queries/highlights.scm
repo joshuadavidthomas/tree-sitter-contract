@@ -101,14 +101,16 @@
 [
   "if"
   "else"
-  "when"
   "match"
   "case"
 ] @keyword.conditional
 
+(resource_when_clause "when" @keyword.conditional)
+(gate_clause "when" @keyword.conditional)
+(tool_clause "when" @keyword.conditional)
+
 [
   "for"
-  "each"
   "in"
   "key"
 ] @keyword.repeat
@@ -203,7 +205,6 @@
 (type_identifier) @type
 (option_type "option" @type.builtin)
 (enum_type "enum" @type.builtin)
-(list_type "list" @type.builtin)
 
 ; Declaration names
 (component_declaration
@@ -327,7 +328,7 @@
 (vendor_attribute_name) @attribute
 (data_attribute_name) @attribute
 (platform_attribute_name
-  platform: _ @keyword
+  platform: (identifier) @keyword
   name: _ @attribute)
 
 ; Event handler attributes

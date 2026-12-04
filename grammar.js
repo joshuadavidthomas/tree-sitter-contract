@@ -39,8 +39,6 @@ const RESERVED_WORDS = [
   'some',
 ];
 
-const PLATFORM_KEYS = ['apple', 'android', 'windows', 'linux', 'web'];
-
 /**
  * Comma-separated list with optional trailing comma (1 or more items).
  * @param {RuleOrLiteral} rule
@@ -72,21 +70,32 @@ export default grammar({
     $._newline,
     $._indent,
     $._dedent,
+    $._line_break,
     $._template_chars,
+    $.data_attribute_name,
+    $.vendor_attribute_name,
     $._error_sentinel,
   ],
 
   extras: $ => [
-    /[ \t\r\n\uFEFF]/,
+    /[ \t\r\uFEFF]/,
     $.comment,
+    $._line_break,
   ],
 
   word: $ => $.identifier,
 
+  reserved: {
+    global: _ => RESERVED_WORDS,
+  },
+
   conflicts: $ => [
     [$.arrow_parameters, $._primary_expression],
     [$.dotted_name, $._primary_expression],
+    [$.platform_attribute_name, $._primary_expression],
     [$.element_attributes_block, $.element_body],
+    [$.style_attributes_block, $._style_body_item],
+    [$.style_attributes_block, $._atom_body],
   ],
 
   rules: {
@@ -224,11 +233,22 @@ export default grammar({
       'style',
       field('name', $.identifier),
       $._newline,
-      optional(seq(
-        $._indent,
-        repeat1($._style_body_item),
-        $._dedent,
+      optional(choice(
+        $._style_body,
+        prec.dynamic(1, seq($.style_attributes_block, $._style_body)),
       )),
+    ),
+
+    style_attributes_block: $ => seq(
+      $._indent,
+      repeat1($.style_line),
+      $._dedent,
+    ),
+
+    _style_body: $ => seq(
+      $._indent,
+      repeat1($._style_body_item),
+      $._dedent,
     ),
 
     _style_body_item: $ => choice(
@@ -254,12 +274,17 @@ export default grammar({
         'decoration',
         field('name', $.identifier),
         $._newline,
-        optional(seq(
-          $._indent,
-          repeat1($.style_line),
-          $._dedent,
+        optional(choice(
+          $._decoration_body,
+          prec.dynamic(1, seq($.style_attributes_block, $._decoration_body)),
         )),
       ),
+    ),
+
+    _decoration_body: $ => seq(
+      $._indent,
+      repeat1($.style_line),
+      $._dedent,
     ),
 
     atom_declaration: $ => seq(
@@ -267,11 +292,16 @@ export default grammar({
       field('name', $.identifier),
       repeat($.attribute),
       $._newline,
-      optional(seq(
-        $._indent,
-        repeat1(choice($.state_block, $.style_line)),
-        $._dedent,
+      optional(choice(
+        $._atom_body,
+        prec.dynamic(1, seq($.style_attributes_block, $._atom_body)),
       )),
+    ),
+
+    _atom_body: $ => seq(
+      $._indent,
+      repeat1(choice($.state_block, $.style_line)),
+      $._dedent,
     ),
 
     keyframes_declaration: $ => seq(
@@ -790,7 +820,7 @@ export default grammar({
     children_node: $ => seq('children', $._newline),
 
     view_if: $ => prec.right(seq(
-      choice('if', 'when'),
+      'if',
       field('condition', $._expression),
       $._newline,
       field('consequence', $.view_block),
@@ -815,7 +845,7 @@ export default grammar({
     ),
 
     view_for: $ => seq(
-      choice('for', 'each'),
+      'for',
       field('item', $.identifier),
       optional(seq(',', field('index', $.identifier))),
       'in',
@@ -918,7 +948,7 @@ export default grammar({
     ),
 
     platform_attribute_name: $ => seq(
-      field('platform', choice(...PLATFORM_KEYS)),
+      field('platform', $.identifier),
       '.',
       field('name', $._field_name),
     ),
@@ -988,10 +1018,7 @@ export default grammar({
       alias($.identifier, $.type_identifier),
     ),
 
-    list_type: $ => choice(
-      prec.left(1, seq(field('element', $._type), '[', ']')),
-      seq('list', '<', field('element', $._type), '>'),
-    ),
+    list_type: $ => prec.left(1, seq(field('element', $._type), '[', ']')),
 
     option_type: $ => seq(
       'option',
@@ -1007,7 +1034,7 @@ export default grammar({
       '>',
     ),
 
-    primitive_type: _ => choice('number', 'string', 'bool', 'action'),
+    primitive_type: _ => choice('number', 'string', 'bool', 'unit', 'action'),
 
     // Expressions
 
@@ -1650,7 +1677,7 @@ export default grammar({
     ),
 
     state_path: $ => seq(
-      $.identifier,
+      choice($.identifier, alias('state', $.identifier)),
       repeat(seq('.', choice($.index, $._field_name))),
     ),
 
@@ -1674,7 +1701,12 @@ export default grammar({
       $.none,
       seq('some', '(', $.state_literal, ')'),
       seq('[', commaSep($.state_literal), ']'),
-      seq($.identifier, '(', commaSep(seq($._field_name, '=', $.state_literal)), ')'),
+      seq(
+        choice($.identifier, alias('state', $.identifier)),
+        '(',
+        commaSep(seq($._field_name, '=', $.state_literal)),
+        ')',
+      ),
     ),
 
     json_value: $ => choice(
@@ -1758,15 +1790,6 @@ export default grammar({
     ),
 
     dashed_identifier: _ => token(/--[A-Za-z0-9_][A-Za-z0-9_-]*/),
-
-    vendor_attribute_name: _ => token(choice(
-      /-webkit-[A-Za-z][A-Za-z0-9_-]*/,
-      /-apple-[A-Za-z][A-Za-z0-9_-]*/,
-      /-exact-[A-Za-z][A-Za-z0-9_-]*/,
-      /--[A-Za-z0-9_][A-Za-z0-9_-]*/,
-    )),
-
-    data_attribute_name: _ => token(/data-[A-Za-z0-9_-]+/),
 
     _uppercase_identifier: _ => token(prec(1, /[A-Z](?:[A-Za-z0-9_]|-[A-Za-z])*/)),
 

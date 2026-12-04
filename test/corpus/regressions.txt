@@ -1,0 +1,262 @@
+==================
+Platform keys and data/vendor prefixes as positional expressions
+==================
+
+component PositionalNames
+  state web = "w"
+  state apple = "a"
+  state android = "b"
+  state windows = "c"
+  state linux = "d"
+  state data = 10
+  view
+    column
+      text web
+      text apple
+      text android
+      text windows
+      text linux
+      text data-1
+      text -exact-x
+      box data-row-1="ok" -exact-press-scale=0.96 apple.cornerCurve="continuous"
+
+---
+
+(source_file
+  (component_declaration
+    name: (identifier)
+    (state_declaration
+      name: (identifier)
+      value: (string
+        (string_content)))
+    (state_declaration
+      name: (identifier)
+      value: (string
+        (string_content)))
+    (state_declaration
+      name: (identifier)
+      value: (string
+        (string_content)))
+    (state_declaration
+      name: (identifier)
+      value: (string
+        (string_content)))
+    (state_declaration
+      name: (identifier)
+      value: (string
+        (string_content)))
+    (state_declaration
+      name: (identifier)
+      value: (number))
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (element_body
+            (element
+              tag: (identifier)
+              (identifier))
+            (element
+              tag: (identifier)
+              (identifier))
+            (element
+              tag: (identifier)
+              (identifier))
+            (element
+              tag: (identifier)
+              (identifier))
+            (element
+              tag: (identifier)
+              (identifier))
+            (element
+              tag: (identifier)
+              (binary_expression
+                left: (identifier)
+                right: (number)))
+            (element
+              tag: (identifier)
+              (unary_expression
+                operand: (identifier)))
+            (element
+              tag: (identifier)
+              (attribute
+                name: (data_attribute_name)
+                value: (string
+                  (string_content)))
+              (attribute
+                name: (vendor_attribute_name)
+                value: (number))
+              (attribute
+                name: (platform_attribute_name
+                  platform: (identifier)
+                  name: (identifier))
+                value: (string
+                  (string_content))))))))))
+
+==================
+Deeper-indented attributes before sub-blocks in style and atom
+==================
+
+style Card
+    padding=8
+    gap=4
+  :active
+    opacity=0.8
+
+atom Pill
+    padding=6
+  :checked
+    opacity=1
+
+---
+
+(source_file
+  (style_declaration
+    name: (identifier)
+    (style_attributes_block
+      (style_line
+        (attribute
+          name: (identifier)
+          value: (number)))
+      (style_line
+        (attribute
+          name: (identifier)
+          value: (number))))
+    (state_block
+      name: (state_name
+        (identifier))
+      (continued_attributes_line
+        (attribute
+          name: (identifier)
+          value: (number)))))
+  (atom_declaration
+    name: (identifier)
+    (style_attributes_block
+      (style_line
+        (attribute
+          name: (identifier)
+          value: (number))))
+    (state_block
+      name: (state_name
+        (identifier))
+      (continued_attributes_line
+        (attribute
+          name: (identifier)
+          value: (number))))))
+
+==================
+Record literal named state and unit primitive type
+==================
+
+fn noop(x: unit): unit = none
+
+test "record named state"
+  expect state record == state(id="one")
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (typed_parameter
+        name: (identifier)
+        type: (primitive_type)))
+    return_type: (primitive_type)
+    body: (none))
+  (test_declaration
+    name: (string
+      (string_content))
+    (expect_step
+      (state_path
+        (identifier))
+      (state_comparison
+        (state_literal
+          (identifier)
+          (identifier)
+          (state_literal
+            (string
+              (string_content))))))))
+
+==================
+Retired view when rejected
+:error
+==================
+
+component A
+  view
+    when true
+      text "x"
+
+---
+
+==================
+Retired view each rejected
+:error
+==================
+
+component A
+  view
+    each x in xs key=x.id
+      text x
+
+---
+
+==================
+Retired list<T> rejected
+:error
+==================
+
+shape A
+  xs: list<string>
+
+---
+
+==================
+Recovery on unclosed match preserves surrounding declarations
+==================
+
+component App
+  state x = 0
+  action toggleSky
+    sky = match sky { case some(c) => n
+
+  task ticker mount
+    every(1000, tick)
+
+  view
+    text "ok"
+
+---
+
+(source_file
+  (component_declaration
+    name: (identifier)
+    (state_declaration
+      name: (identifier)
+      value: (number))
+    (action_declaration
+      name: (identifier)
+      body: (statement_block
+        (assignment_statement
+          target: (identifier)
+          value: (match_expression
+            subject: (identifier)
+            (match_arm
+              pattern: (match_pattern
+                binding: (identifier))
+              value: (identifier))
+            (MISSING "}")))))
+    (task_declaration
+      name: (identifier)
+      gate: (gate_clause)
+      (task_entry
+        arguments: (argument_list
+          (number)
+          (identifier))))
+    (view_section
+      body: (view_block
+        (element
+          tag: (identifier)
+          (string
+            (string_content)))))))

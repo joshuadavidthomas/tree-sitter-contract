@@ -17,6 +17,11 @@ fn dollars(cents: number): string = `$${floor(cents / 100)}`
 //                                    ^ punctuation.special
 //                                      ^ function.call
 
+fn noop(x: unit): unit = none
+//         ^ type.builtin
+//                ^ type.builtin
+//                       ^ constant.builtin
+
 component Now
 // <- keyword
 //        ^ type
